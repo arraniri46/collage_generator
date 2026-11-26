@@ -91,6 +91,7 @@ final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: 'Roboto',
       scaffoldBackgroundColor: AppColors.base,
       appBarTheme: const AppBarTheme(
         centerTitle: false,

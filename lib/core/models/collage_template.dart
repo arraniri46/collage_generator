@@ -58,6 +58,9 @@ final class TemplateSlot {
 /// (badge with website URL). All sizes are relative (0..1) so the template
 /// scales to any canvas aspect ratio.
 final class CollageTemplate {
+  /// Fixed aspect ratio of the photo grid area (landscape 4:3),
+  /// independent of the poster canvas ratio.
+  static const double gridAspectRatio = 4 / 3;
   const CollageTemplate({
     required this.id,
     required this.name,

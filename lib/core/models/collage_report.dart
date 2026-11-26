@@ -5,7 +5,8 @@ import 'slot_data.dart';
 /// Canvas aspect ratio options for the poster.
 enum CanvasRatio {
   square(1, 1, '1:1'),
-  portraitFourFive(4, 5, '4:5');
+  portraitFourFive(4, 5, '4:5'),
+  landscapeFourThree(4, 3, '4:3');
 
   const CanvasRatio(this.width, this.height, this.label);
 

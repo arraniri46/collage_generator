@@ -89,6 +89,12 @@ flutter:
   assets:
     - assets/branding/
 
+  # Roboto (variable font: all weights in one file).
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Variable.ttf
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

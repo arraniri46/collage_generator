@@ -60,6 +60,32 @@ final class Tpl {
   static List<TemplateSlot> grid2x2({double gap = 0.008}) =>
       grid(2, 2, gap: gap);
 
+  /// Asymmetric grid: [rows] rows of [cols] slots each, with the last row
+  /// holding [lastRowCount] (may differ from [cols]) wider slots. Every row
+  /// stays full-width — used for odd photo counts (e.g. 2+3, 4+3).
+  static List<TemplateSlot> gridAsymmetric({
+    required int rows,
+    required int cols,
+    required int lastRowCount,
+    double gap = 0.008,
+  }) {
+    assert(rows >= 2, 'needs at least 2 rows to be asymmetric');
+    final rowH = (1 - gap * (rows - 1)) / rows;
+    final slots = <TemplateSlot>[];
+    for (var r = 0; r < rows; r++) {
+      final isLast = r == rows - 1;
+      final n = isLast ? lastRowCount : cols;
+      final colW = (1 - gap * (n - 1)) / n;
+      for (var c = 0; c < n; c++) {
+        slots.add(TemplateSlot(
+          rect: Rect.fromLTWH(c * (colW + gap), r * (rowH + gap), colW, rowH),
+        ));
+      }
+    }
+    assert(slots.length == (rows - 1) * cols + lastRowCount);
+    return slots;
+  }
+
   /// One big landscape slot on top, [smallCount] small slots below.
   static List<TemplateSlot> bigTop({
     int smallCount = 2,

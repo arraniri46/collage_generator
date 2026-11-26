@@ -291,8 +291,10 @@ final class _EditorGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // WYSIWYG: the editor grid uses the same mandatory 4:3 landscape
+    // container as the exported poster, so pan/zoom framing matches.
     return AspectRatio(
-      aspectRatio: report.canvasRatio.value,
+      aspectRatio: CollageTemplate.gridAspectRatio,
       child: LayoutBuilder(
         builder: (context, outer) {
           final gap = template.gap * outer.maxWidth;

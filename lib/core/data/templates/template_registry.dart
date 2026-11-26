@@ -80,7 +80,13 @@ final class TemplateRegistry {
       id: 't5_grid',
       name: 'Grid 2+3',
       slotCount: 5,
-      slots: Tpl.grid(3, 2),
+      slots: Tpl.gridAsymmetric(rows: 2, cols: 2, lastRowCount: 3),
+    ),
+    CollageTemplate(
+      id: 't5_grid3plus2',
+      name: 'Grid 3+2',
+      slotCount: 5,
+      slots: Tpl.gridAsymmetric(rows: 2, cols: 3, lastRowCount: 2),
     ),
     CollageTemplate(
       id: 't5_big_top',
@@ -108,7 +114,7 @@ final class TemplateRegistry {
       id: 't7_grid',
       name: 'Grid 4+3',
       slotCount: 7,
-      slots: Tpl.grid(4, 2),
+      slots: Tpl.gridAsymmetric(rows: 2, cols: 4, lastRowCount: 3),
     ),
 
     // ---- 8 photos: reference layout ⭐ ----
